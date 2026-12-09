@@ -43,8 +43,11 @@ def chat_with_gpt(prompt, model="gpt-3.5-turbo"):
     :param model: 使用的 ChatGPT 模型版本。
     :return: 模型的响应或错误信息。
     """
-    # 在这里设置你的 API 密钥
-    openai.api_key = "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"
+    # 从环境变量 OPENAI_API_KEY 读取 API 密钥，不要把密钥写进代码
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        return "错误: 未设置环境变量 OPENAI_API_KEY"
+    openai.api_key = api_key
 
     try:
         # 使用 OpenAI ChatGPT API 发送提示
