@@ -8,3 +8,13 @@
 [4]国家海洋科学数据中心西北太平洋实况数据：
 
 <https://mds.nmdis.org.cn/pages/dataView.html?type=2&id=a5da2a0528904471b3>
+
+# OpenAI API key
+`GPT.py` reads the key from the `OPENAI_API_KEY` environment variable. Set it before running, for example:
+
+```bash
+export OPENAI_API_KEY="your-key-here"
+python GPT.py
+```
+
+Never commit a real key to the repository.
